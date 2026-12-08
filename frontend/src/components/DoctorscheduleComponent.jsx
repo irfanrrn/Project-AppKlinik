@@ -1,4 +1,10 @@
 import { useState } from "react";
+import drAgusImg from "../assets/img/dokter/dr.agus.jpg";
+import drAndiImg from "../assets/img/dokter/dr.andi.jpg";
+import drBudiImg from "../assets/img/dokter/dr.budi.jpg";
+import drMayaImg from "../assets/img/dokter/dr.maya.jpg";
+import drRinaImg from "../assets/img/dokter/dr.rina.jpg";
+import drSintaImg from "../assets/img/dokter/dr.sinta.jpg";
 
 const dummySchedules = [
     {
@@ -8,25 +14,52 @@ const dummySchedules = [
         until_day: "Jumat",
         start_time: "08:00",
         end_time: "14:00",
-        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23e0f2fe'/><circle cx='100' cy='75' r='35' fill='%230284c7'/><path d='M40 175c0-33 27-55 60-55s60 22 60 55' fill='%230284c7'/></svg>",
+        image: drAgusImg,
     },
     {
-        name: "Dr. Siti Rahmawati",
+        name: "Dr. Andi Pratama",
         specialization: "Dokter Gigi",
         from_day: "Senin",
         until_day: "Sabtu",
         start_time: "09:00",
         end_time: "15:00",
-        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23dcfce7'/><circle cx='100' cy='75' r='35' fill='%2316a34a'/><path d='M40 175c0-33 27-55 60-55s60 22 60 55' fill='%2316a34a'/></svg>",
+        image: drAndiImg,
     },
     {
-        name: "Dr. Budi Santoso, Sp.A",
+        name: "Dr. Budi Santoso",
         specialization: "Spesialis Anak",
         from_day: "Selasa",
         until_day: "Sabtu",
         start_time: "10:00",
         end_time: "16:00",
-        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23fef3c7'/><circle cx='100' cy='75' r='35' fill='%23d97706'/><path d='M40 175c0-33 27-55 60-55s60 22 60 55' fill='%23d97706'/></svg>",
+        image: drBudiImg,
+    },
+    {
+        name: "Dr. Maya Kusuma",
+        specialization: "Spesialis Penyakit Dalam",
+        from_day: "Senin",
+        until_day: "Kamis",
+        start_time: "13:00",
+        end_time: "18:00",
+        image: drMayaImg,
+    },
+    {
+        name: "Dr. Rina Marlina",
+        specialization: "Dokter Umum",
+        from_day: "Rabu",
+        until_day: "Minggu",
+        start_time: "08:00",
+        end_time: "14:00",
+        image: drRinaImg,
+    },
+    {
+        name: "Dr. Sinta Dewi",
+        specialization: "Spesialis Kulit & Kelamin",
+        from_day: "Jumat",
+        until_day: "Minggu",
+        start_time: "11:00",
+        end_time: "17:00",
+        image: drSintaImg,
     },
 ];
 
