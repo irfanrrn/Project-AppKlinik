@@ -1,23 +1,37 @@
-import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
+
+const dummySchedules = [
+    {
+        name: "Dr. Agus Widodo",
+        specialization: "Dokter Umum",
+        from_day: "Senin",
+        until_day: "Jumat",
+        start_time: "08:00",
+        end_time: "14:00",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23e0f2fe'/><circle cx='100' cy='75' r='35' fill='%230284c7'/><path d='M40 175c0-33 27-55 60-55s60 22 60 55' fill='%230284c7'/></svg>",
+    },
+    {
+        name: "Dr. Siti Rahmawati",
+        specialization: "Dokter Gigi",
+        from_day: "Senin",
+        until_day: "Sabtu",
+        start_time: "09:00",
+        end_time: "15:00",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23dcfce7'/><circle cx='100' cy='75' r='35' fill='%2316a34a'/><path d='M40 175c0-33 27-55 60-55s60 22 60 55' fill='%2316a34a'/></svg>",
+    },
+    {
+        name: "Dr. Budi Santoso, Sp.A",
+        specialization: "Spesialis Anak",
+        from_day: "Selasa",
+        until_day: "Sabtu",
+        start_time: "10:00",
+        end_time: "16:00",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23fef3c7'/><circle cx='100' cy='75' r='35' fill='%23d97706'/><path d='M40 175c0-33 27-55 60-55s60 22 60 55' fill='%23d97706'/></svg>",
+    },
+];
 
 const DoctorscheduleComponent = () => {
-    const navigate = useNavigate();
-    const [doctors_schedules, setSchedules] = useState([]);
-
-    const fetchData = async () => {
-        try {
-            const response = await axios.get("/doctor_schedule");
-            setSchedules(response.data.doctor_schedule_data);
-        } catch (error) {
-            console.log(error);
-        }
-    };
-
-    useEffect(() => {
-        fetchData();
-    }, []);
+    const [doctors_schedules] = useState(dummySchedules);
 
     return (
         <>
@@ -34,9 +48,9 @@ const DoctorscheduleComponent = () => {
 
             <section className="doctor-profile">
                 {doctors_schedules.map((schedule, index) => (
-                    <div className="profile-container">
+                    <div className="profile-container" key={index}>
                         <div className="profile-image">
-                            <img src={schedule.image} alt="Dr. Agus Widodo" />
+                            <img src={schedule.image} alt={schedule.name} />
                         </div>
                         <div className="profile-details">
                             <h2>
@@ -49,7 +63,6 @@ const DoctorscheduleComponent = () => {
                             <p>{schedule.from_day} - {schedule.until_day}</p>
                             <p className="fw-bold">Doctor's Working Hours:</p>
                             <p>{schedule.start_time} - {schedule.end_time}</p>
-                            
                         </div>
                     </div>
                 ))}
